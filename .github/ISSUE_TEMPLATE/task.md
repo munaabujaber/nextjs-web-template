@@ -5,7 +5,7 @@ about: Describe the goal and requested changes.
 
 ## Overview
 
-- <!-- Describe the goal in one bullet. -->
+<!-- Describe the goal in a few sentences. -->
 
 ## Summary
 
