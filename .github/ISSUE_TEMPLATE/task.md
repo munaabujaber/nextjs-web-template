@@ -1,14 +1,12 @@
 ---
 name: Task
-about: Describe a task and its acceptance criteria.
+about: Describe the goal and requested changes.
 ---
 
 ## Overview
 
-<!-- Describe the intended outcome in a few sentences. -->
+- <!-- Describe the goal in one bullet. -->
 
-## Acceptance Criteria
+## Summary
 
-<!-- Write one observable requirement per checkbox. -->
-
-- [ ]
+- <!-- List one requested change per bullet. -->
