@@ -19,14 +19,16 @@ Before merging, the branch must be up to date with `main` and pass both checks i
 
 - `Lint` runs `npm run lint`.
 - `Format` runs `npm run format:check`.
+- `Build` runs `npm run build`.
+- `Preview Vercel deployment` deploys the preview after all other checks pass.
 
 #### Import
 
-1. Wait for both checks to pass on a PR targeting `main`.
+1. Wait for all four checks to pass on a PR targeting `main`.
 2. In GitHub, open **Settings → Rules → Rulesets**.
 3. Select **New ruleset → Import a ruleset** and upload `.github/rulesets/main.json`.
-4. Confirm that the ruleset is **Active**, targets `main`, and requires `Lint` and `Format` from GitHub Actions.
-5. Click **Create** and verify that both checks appear as required on the PR.
+4. Confirm that the ruleset is **Active**, targets `main`, and requires all four checks from GitHub Actions.
+5. Click **Create** and verify that all four checks appear as required on the PR.
 
 #### Update
 

@@ -35,3 +35,22 @@ The workspace uses two-space indentation, inserts spaces instead of tabs, and di
 | Start the production server after building | `npm start`                            |
 
 Open [http://localhost:3000](http://localhost:3000) after starting either server.
+
+## Deployments
+
+GitHub Actions deploys the app to Vercel.
+
+### Preview
+
+Opening, reopening, or updating a PR targeting `main` triggers the PR checks, including for draft PRs.
+
+After `Lint`, `Format`, and `Build` pass, the preview is deployed.
+Open **View deployment** on the PR to access it.
+
+New commits cancel outdated workflow runs.
+All four checks must pass before merging.
+
+### Production
+
+Merging a PR into `main` triggers a production deployment.
+Only one production deployment runs at a time.
