@@ -44,3 +44,15 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - Use 100 characters as a guideline for line length.
 - Run `npm run format` to format files.
 - Run `npm run lint` and `npm run format:check` before finishing changes.
+
+## Agent skills
+
+When installed, use the skills that fit the task.
+
+- Use `frontend-design` to choose typography, layout, and visual hierarchy for new or redesigned interfaces.
+- Use `vercel-react-best-practices` to improve data fetching, rendering, and bundle size in React and Next.js.
+- Use `web-design-guidelines` to review accessibility, keyboard navigation, and responsive layouts.
+
+Follow the installed Next.js documentation for version-specific behavior.
+
+Preserve existing project conventions and use only skills relevant to the current task.
