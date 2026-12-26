@@ -1,5 +1,13 @@
 # GitHub repository setup
 
+## Pull requests
+
+### Automatic branch deletion
+
+In **Settings → General → Pull Requests**, enable **Automatically delete head branches**.
+
+GitHub automatically deletes development branches after their pull requests are merged.
+
 ## Rulesets
 
 ### Protect main
