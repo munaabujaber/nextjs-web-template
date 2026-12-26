@@ -18,8 +18,9 @@ If formatting on save doesn't work after installing dependencies, open the Comma
 
 The workspace uses two-space indentation, inserts spaces instead of tabs, and displays a vertical ruler at 100 characters.
 
-See the [GitHub repository setup guide](docs/github-repo-setup.md) for branch protection and required PR checks.
-See the [developer setup guide](docs/developer-setup.md) to enable Git automation and install agent skills.
+- [Developer setup](docs/developer-setup.md) covers Git automation and agent skills.
+- [Vercel setup](docs/vercel-setup.md) covers the first deployment and access tokens.
+- [GitHub setup](docs/github-repo-setup.md) covers branch rules, PR checks, and environments.
 
 ### Development commands
 

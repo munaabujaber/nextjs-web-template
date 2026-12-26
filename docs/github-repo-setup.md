@@ -40,3 +40,26 @@ ruleset_id=$(gh api 'repos/{owner}/{repo}/rulesets?includes_parents=false' \
 gh api --method PUT "repos/{owner}/{repo}/rulesets/${ruleset_id:?Protect main not found}" \
   --input .github/rulesets/main.json --jq '{name, enforcement}'
 ```
+
+## Deployment environments
+
+For each environment below, open **Settings → Environments → New environment** in the repository.
+
+1. Enter the environment name and click **Configure environment**.
+2. Under **Deployment branches and tags**, choose **Selected branches and tags**.
+3. Click **Add deployment branch or tag rule** and select **Branch**.
+4. Enter the pattern below and click **Add rule**.
+
+| Environment  | Branch pattern      | Workflow event   |
+| ------------ | ------------------- | ---------------- |
+| `preview`    | `refs/pull/*/merge` | Pull requests    |
+| `production` | `main`              | Pushes to `main` |
+
+Use **Add environment secret** and **Add environment variable** in each environment.
+Get the values from the [Vercel setup guide](vercel-setup.md#github-credentials).
+
+| Name                | Type     | Value                                         |
+| ------------------- | -------- | --------------------------------------------- |
+| `VERCEL_TOKEN`      | Secret   | The project-scoped token for this environment |
+| `VERCEL_ORG_ID`     | Variable | `orgId` from `.vercel/repo.json`              |
+| `VERCEL_PROJECT_ID` | Variable | `id` from `.vercel/repo.json`                 |
