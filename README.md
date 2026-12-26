@@ -19,7 +19,7 @@ If formatting on save doesn't work after installing dependencies, open the Comma
 The workspace uses two-space indentation, inserts spaces instead of tabs, and displays a vertical ruler at 100 characters.
 
 See the [GitHub repository setup guide](docs/github-repo-setup.md) for branch protection and required PR checks.
-See the [developer setup guide](docs/developer-setup.md) to enable automatic draft pull requests.
+See the [developer setup guide](docs/developer-setup.md) to enable automatic draft pull requests and install agent skills.
 
 ### Development commands
 
