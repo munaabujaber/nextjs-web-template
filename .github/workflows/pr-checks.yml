@@ -5,7 +5,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: pr-${{ github.event.pull_request.number }}
+  group: preview-${{ github.head_ref }}
   cancel-in-progress: true
 
 permissions:
@@ -57,14 +57,20 @@ jobs:
       url: ${{ steps.deploy.outputs.url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version: 26
       - id: deploy
         env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
         run: |
-          url=$(npx --yes vercel@69.10.0 deploy --yes)
+          url=$(npx --yes vercel@69.10.0 deploy --yes \
+            --meta githubCommitRef="$GITHUB_HEAD_REF" \
+            --meta previewPr="$PR_NUMBER")
           echo "url=$url" >> "$GITHUB_OUTPUT"
+          bash .github/scripts/cleanup-previews.sh "$GITHUB_HEAD_REF" "$url"

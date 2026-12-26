@@ -1,0 +1,28 @@
+name: Preview cleanup
+
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+  delete:
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    if: github.event_name == 'pull_request' || github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    concurrency: preview-${{ github.head_ref || github.event.ref }}
+    environment:
+      name: preview
+      deployment: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: bash .github/scripts/cleanup-previews.sh "$BRANCH"
+        env:
+          BRANCH: ${{ github.head_ref || github.event.ref }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
