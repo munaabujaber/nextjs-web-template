@@ -11,7 +11,10 @@ permissions:
 
 jobs:
   cleanup:
-    if: github.event_name == 'pull_request' || github.event.ref_type == 'branch'
+    if: >-
+      vars.VERCEL_ENABLED == 'true' &&
+      (github.event.ref_type == 'branch' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     concurrency: preview-${{ github.head_ref || github.event.ref }}
     environment:
