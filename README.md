@@ -1,12 +1,47 @@
-# Cat in the Loop
+# Next.js Web Template
 
-The web app for `catintheloop.com`, built with Next.js, TypeScript, and Tailwind CSS.
+A Next.js starter with TypeScript and Tailwind CSS.
 
-## Local development
+## Features
 
-Use Node.js 26 for local development. From the project root, run `npm ci` to install dependencies.
+- App Router and a responsive homepage
+- ESLint and Oxfmt
+- GitHub Actions for lint, format and build checks
+- Optional Git automation and Vercel deployments
 
-### Developer setup
+## Quick start
+
+Use Node.js 26.x and npm. Local development requires no credentials or external services.
+
+1. Select **Use this template → Create a new repository** on GitHub.
+2. Clone your new repository and open its directory.
+3. Run the following commands.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Customize
+
+Replace `my-app` with your package name.
+
+```bash
+npm pkg set name=my-app
+npm install --package-lock-only
+```
+
+Edit the title and description in `app/layout.tsx` and the homepage in `app/page.tsx`.
+
+## Project structure
+
+- `app/` contains pages, layouts and global styles.
+- `.github/` contains workflows, scripts, rulesets and issue templates.
+- `docs/` contains setup guides.
+
+## Development setup
 
 If you use VS Code, install the recommended extensions.
 
@@ -22,7 +57,7 @@ The workspace uses two-space indentation, inserts spaces instead of tabs, and di
 - [Vercel setup](docs/vercel-setup.md) covers the first deployment and access tokens.
 - [GitHub setup](docs/github-repo-setup.md) covers branch rules, PR checks, and environments.
 
-### Development commands
+## Development commands
 
 | Task                                       | Command                                |
 | ------------------------------------------ | -------------------------------------- |
@@ -33,8 +68,6 @@ The workspace uses two-space indentation, inserts spaces instead of tabs, and di
 | Generate route types and check TypeScript  | `npx next typegen && npx tsc --noEmit` |
 | Create a production build                  | `npm run build`                        |
 | Start the production server after building | `npm start`                            |
-
-Open [http://localhost:3000](http://localhost:3000) after starting either server.
 
 ## Deployments
 
@@ -65,3 +98,7 @@ Preview cleanup does not affect production deployments.
 
 When deployments are enabled, merging a PR into `main` triggers a production deployment.
 Only one production deployment runs at a time.
+
+## License
+
+[MIT](LICENSE)

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cat in the Loop",
-  description: "The Cat in the Loop web app.",
+  title: "Next.js Web Template",
+  description: "A Next.js starter with TypeScript and Tailwind CSS.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

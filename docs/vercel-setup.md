@@ -3,7 +3,7 @@
 ## Deploy from main
 
 1. Open [New Project](https://vercel.com/new) in Vercel and connect GitHub.
-2. Under **Import Git Repository**, click **Import** next to `munaabujaber/catintheloop-web`.
+2. Under **Import Git Repository**, click **Import** next to your repository.
 3. Set **Application Preset** to **Next.js** and **Root Directory** to `./`.
 4. Keep the default install command, build command (`npm run build`), and output directory.
 5. Click **Deploy** to create the first production deployment from `main`.
@@ -34,14 +34,14 @@ From the repository root, sign in and link the existing Vercel project.
 
 ```bash
 npx vercel login
-npx vercel link
+npx vercel link --repo
 ```
 
-In `.vercel/repo.json`, find `catintheloop-web` under `projects`. Copy its `orgId` and `id` into both
+In `.vercel/repo.json`, find your project under `projects`. Copy its `orgId` and `id` into both
 [GitHub environments](github-repo-setup.md#deployment-environments).
 
 1. In your personal Vercel account, open [Settings → Tokens](https://vercel.com/account/tokens).
-2. Name the token `catintheloop-web-preview`. Under **Scope**, select your team, then this project.
+2. Name the token `<project>-preview`. Under **Scope**, select your team, then this project.
 3. Choose an expiration and click **Create**. Copy the token while it is visible.
 4. Save it as `VERCEL_TOKEN` in GitHub’s `preview` environment.
-5. Repeat with a separate `catintheloop-web-production` token for `production`.
+5. Repeat with a separate `<project>-production` token for `production`.
