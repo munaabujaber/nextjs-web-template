@@ -25,5 +25,4 @@ jobs:
         env:
           BRANCH: ${{ github.head_ref || github.event.ref }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
