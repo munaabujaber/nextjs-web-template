@@ -15,16 +15,18 @@ GitHub automatically deletes development branches after their pull requests are 
 The [ruleset](../.github/rulesets/main.json) blocks direct pushes, force pushes, and deletion of `main`.
 It requires a pull request but allows merging without reviewer approval.
 
-Before merging, the branch must be up to date with `main` and pass all four checks in the [PR checks workflow](../.github/workflows/pr-checks.yml).
+Before merging, the branch must be up to date with `main` and satisfy all required checks in the [PR checks workflow](../.github/workflows/pr-checks.yml).
 
 - `Lint` runs `npm run lint`.
 - `Format` runs `npm run format:check`.
 - `Build` runs `npm run build`.
 - `Preview Vercel deployment` deploys the preview after all other checks pass.
 
+The preview check is skipped when deployments are disabled or the PR originates from a fork. Skipped checks do not block merging.
+
 #### Import
 
-1. Wait for all four checks to pass on a PR targeting `main`.
+1. Wait for all four checks to complete on a PR targeting `main`.
 2. In GitHub, open **Settings → Rules → Rulesets**.
 3. Select **New ruleset → Import a ruleset** and upload `.github/rulesets/main.json`.
 4. Confirm that the ruleset is **Active**, targets `main`, and requires all four checks from GitHub Actions.
@@ -66,3 +68,17 @@ Get the values from the [Vercel setup guide](vercel-setup.md#github-credentials)
 | `VERCEL_TOKEN`      | Secret   | The project-scoped token for this environment |
 | `VERCEL_ORG_ID`     | Variable | `orgId` from `.vercel/repo.json`              |
 | `VERCEL_PROJECT_ID` | Variable | `id` from `.vercel/repo.json`                 |
+
+Vercel deployments are optional and disabled by default.
+Skip this section if you do not use Vercel.
+
+### Enable Vercel deployments
+
+After configuring both environments, open **Settings → Secrets and variables → Actions → Variables**.
+
+1. Click **New repository variable**.
+2. Set **Name** to `VERCEL_ENABLED`.
+3. Set **Value** to `true`.
+4. Click **Add variable**.
+
+To disable deployments, delete the variable or set it to `false`.
