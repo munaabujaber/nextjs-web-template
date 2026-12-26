@@ -12,6 +12,7 @@ permissions:
 jobs:
   production:
     name: Production Vercel deployment
+    if: vars.VERCEL_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment: production
     steps:
