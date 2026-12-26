@@ -71,3 +71,4 @@ jobs:
             --meta githubCommitRef="$GITHUB_HEAD_REF" \
             --meta previewPr="$PR_NUMBER")
           echo "url=$url" >> "$GITHUB_OUTPUT"
+          bash .github/scripts/cleanup-previews.sh "$GITHUB_HEAD_REF" "$url"
