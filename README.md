@@ -38,17 +38,18 @@ Open [http://localhost:3000](http://localhost:3000) after starting either server
 
 ## Deployments
 
-GitHub Actions deploys the app to Vercel.
+Vercel deployments are optional and disabled by default.
+
+See [GitHub setup](docs/github-repo-setup.md#deployment-environments) to enable deployments.
 
 ### Preview
 
 Opening, reopening, or updating a PR targeting `main` triggers the PR checks, including for draft PRs.
 
-After `Lint`, `Format`, and `Build` pass, the preview is deployed.
+When deployments are enabled, PRs from the same repository receive a preview after `Lint`, `Format`, and `Build` pass.
 Open **View deployment** on the PR to access it.
 
 New commits cancel outdated workflow runs.
-All four checks must pass before merging.
 
 #### Preview cleanup
 
@@ -62,5 +63,5 @@ Preview cleanup does not affect production deployments.
 
 ### Production
 
-Merging a PR into `main` triggers a production deployment.
+When deployments are enabled, merging a PR into `main` triggers a production deployment.
 Only one production deployment runs at a time.
