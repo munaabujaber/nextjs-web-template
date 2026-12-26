@@ -1,5 +1,5 @@
 {
-  "name": "catintheloop.com",
+  "name": "catintheloop-web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -25,5 +25,8 @@
     "oxfmt": "^0.84.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": "26.x"
   }
 }
