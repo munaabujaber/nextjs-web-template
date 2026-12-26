@@ -52,10 +52,11 @@ For each environment below, open **Settings → Environments → New environment
 3. Click **Add deployment branch or tag rule** and select **Branch**.
 4. Enter the pattern below and click **Add rule**.
 
-| Environment  | Branch pattern      | Workflow event   |
-| ------------ | ------------------- | ---------------- |
-| `preview`    | `refs/pull/*/merge` | Pull requests    |
-| `production` | `main`              | Pushes to `main` |
+| Environment  | Branch pattern      | Workflow event                 |
+| ------------ | ------------------- | ------------------------------ |
+| `preview`    | `refs/pull/*/merge` | Pull requests                  |
+| `preview`    | `main`              | Merged PRs and branch deletion |
+| `production` | `main`              | Pushes to `main`               |
 
 Use **Add environment secret** and **Add environment variable** in each environment.
 Get the values from the [Vercel setup guide](vercel-setup.md#github-credentials).

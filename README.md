@@ -50,6 +50,16 @@ Open **View deployment** on the PR to access it.
 New commits cancel outdated workflow runs.
 All four checks must pass before merging.
 
+#### Preview cleanup
+
+Each development branch keeps one preview deployment.
+
+- A successful deployment removes previous previews for the same branch.
+- Closing or merging a PR removes its previews.
+- Deleting a development branch removes its previews.
+
+Preview cleanup does not affect production deployments.
+
 ### Production
 
 Merging a PR into `main` triggers a production deployment.
