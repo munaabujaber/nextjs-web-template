@@ -20,6 +20,14 @@ In the project, open **Settings** and save the following values.
 
 The app needs no custom **Environment Variables** for **Preview** or **Production**.
 
+## Automatic deployments
+
+Keep the GitHub repository connected to Vercel.
+
+[vercel.json](../vercel.json) sets `git.deploymentEnabled` to `false` to prevent duplicate deployments.
+
+GitHub Actions handles [preview and production deployments](../README.md#deployments).
+
 ## GitHub credentials
 
 From the repository root, sign in and link the existing Vercel project.

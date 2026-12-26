@@ -29,7 +29,9 @@
         "strict_required_status_checks_policy": true,
         "required_status_checks": [
           { "context": "Lint", "integration_id": 15368 },
-          { "context": "Format", "integration_id": 15368 }
+          { "context": "Format", "integration_id": 15368 },
+          { "context": "Build", "integration_id": 15368 },
+          { "context": "Preview Vercel deployment", "integration_id": 15368 }
         ]
       }
     }
