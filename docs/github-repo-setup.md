@@ -15,7 +15,7 @@ GitHub automatically deletes development branches after their pull requests are 
 The [ruleset](../.github/rulesets/main.json) blocks direct pushes, force pushes, and deletion of `main`.
 It requires a pull request but allows merging without reviewer approval.
 
-Before merging, the branch must be up to date with `main` and pass both checks in the [PR checks workflow](../.github/workflows/pr-checks.yml).
+Before merging, the branch must be up to date with `main` and pass all four checks in the [PR checks workflow](../.github/workflows/pr-checks.yml).
 
 - `Lint` runs `npm run lint`.
 - `Format` runs `npm run format:check`.
