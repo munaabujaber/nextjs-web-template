@@ -47,6 +47,8 @@ gh api --method PUT "repos/{owner}/{repo}/rulesets/${ruleset_id:?Protect main no
 
 ## Deployment environments
 
+Vercel deployments are optional and disabled by default. Skip this section if you do not use Vercel.
+
 For each environment below, open **Settings → Environments → New environment** in the repository.
 
 1. Enter the environment name and click **Configure environment**.
@@ -68,9 +70,6 @@ Get the values from the [Vercel setup guide](vercel-setup.md#github-credentials)
 | `VERCEL_TOKEN`      | Secret   | The project-scoped token for this environment |
 | `VERCEL_ORG_ID`     | Variable | `orgId` from `.vercel/repo.json`              |
 | `VERCEL_PROJECT_ID` | Variable | `id` from `.vercel/repo.json`                 |
-
-Vercel deployments are optional and disabled by default.
-Skip this section if you do not use Vercel.
 
 ### Enable Vercel deployments
 
