@@ -51,6 +51,9 @@ jobs:
   preview:
     name: Preview Vercel deployment
     needs: [lint, format, build]
+    if: >-
+      vars.VERCEL_ENABLED == 'true' &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     environment:
       name: preview
