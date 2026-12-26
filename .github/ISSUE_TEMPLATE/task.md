@@ -9,4 +9,4 @@ about: Describe the goal and requested changes.
 
 ## Summary
 
-- <!-- List one requested change per bullet. -->
+<!-- List one requested change per bullet. -->
