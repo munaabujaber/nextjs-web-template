@@ -66,6 +66,5 @@ jobs:
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
         run: |
-          result=$(npx --yes vercel@69.10.0 deploy --yes --json)
-          url=$(jq -er '.url // .deployment.url' <<< "$result")
+          url=$(npx --yes vercel@69.10.0 deploy --yes)
           echo "url=$url" >> "$GITHUB_OUTPUT"
