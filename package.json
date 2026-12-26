@@ -1,5 +1,5 @@
 {
-  "name": "catintheloop-web",
+  "name": "nextjs-web-template",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -28,5 +28,6 @@
   },
   "engines": {
     "node": "26.x"
-  }
+  },
+  "license": "MIT"
 }
