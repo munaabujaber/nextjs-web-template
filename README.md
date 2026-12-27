@@ -81,6 +81,7 @@ See [GitHub setup](docs/github-repo-setup.md#deployment-environments) to enable 
 Opening, reopening, or updating a PR targeting `main` triggers the PR checks, including for draft PRs.
 
 When deployments are enabled, PRs from the same repository receive a preview after `Lint`, `Format`, and `Build` pass.
+Fork and Dependabot PRs do not receive previews.
 Open **View deployment** on the PR to access it.
 
 New commits cancel outdated workflow runs.
