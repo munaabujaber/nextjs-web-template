@@ -1,6 +1,7 @@
 # Next.js Web Template
 
 A Next.js starter with TypeScript and Tailwind CSS.
+Check out the [Live demo](https://nextjs-web-template.vercel.app/).
 
 ## Features
 
