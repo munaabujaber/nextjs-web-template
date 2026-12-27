@@ -22,7 +22,7 @@ Before merging, the branch must be up to date with `main` and satisfy all requir
 - `Build` runs `npm run build`.
 - `Preview Vercel deployment` deploys the preview after all other checks pass.
 
-The preview check is skipped when deployments are disabled or the PR originates from a fork. Skipped checks do not block merging.
+The preview check is skipped when deployments are disabled or the PR comes from a fork or Dependabot. Skipped checks do not block merging.
 
 #### Import
 
